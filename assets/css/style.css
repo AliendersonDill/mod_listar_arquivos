@@ -1,0 +1,162 @@
+/**
+ * @package     Sistema.Module
+ * @subpackage  mod_listarquivos
+ * @copyright   (C) 2026 ST DILL. Todos os direitos reservados.
+ * @author      ST DILL
+ */
+
+/* Importação da fonte para manter a identidade original */
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap');
+
+.container-bi {
+    margin: 15px 0;
+    width: 100%;
+    font-family: "Josefin Sans", sans-serif; /* [cite: 19] */
+}
+
+/* Títulos e Tipografia */
+.container-bi h1 {
+    font-size: 22px;
+    font-weight: bold;
+    background-color: rgba(0, 0, 0, 0.05);
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.container-bi h1::first-letter {
+    text-transform: capitalize;
+}
+
+/* Link de Voltar */
+.back-bi {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: #d9534f; /* Tom de vermelho mais suave */
+    font-weight: bold;
+    margin-bottom: 15px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.back-bi:hover {
+    transform: translateX(-3px);
+    color: #c9302c;
+}
+
+.back-bi img {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+}
+
+/* Lista de Diretórios e Arquivos */
+.listdir-bi {
+    margin: 10px 0 0 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.listdir-bi li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #f1f1f1;
+    padding-bottom: 4px;
+}
+
+.listdir-bi li:last-child {
+    border-bottom: none;
+}
+
+.listdir-bi a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    padding: 6px;
+    font-size: 14px;
+    width: 100%;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.listdir-bi a:hover {
+    background-color: #f8f9fa;
+    transform: scale(1.01);
+    color: #0056b3;
+}
+
+.listdir-bi img {
+    padding-right: 12px;
+    height: 28px;
+    width: auto;
+}
+
+/* Mensagens de Alerta */
+.msg-bi {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 15px;
+    background-color: #fef3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+/* Estilização para o Easter Egg de arquivos pendentes */
+.item-pendente {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 6px;
+    opacity: 0.65; /* Efeito de transparência para parecer desabilitado */
+    cursor: not-allowed;
+    background-color: rgba(240, 240, 240, 0.5);
+    border-radius: 4px;
+}
+
+.item-pendente img {
+    height: 28px;
+    width: auto;
+    margin-right: 12px;
+    filter: grayscale(100%); /* Deixa o ícone pending.png em tons de cinza */
+}
+
+.item-pendente .item-name {
+    color: #888;
+    font-style: italic;
+    font-size: 14px;
+}
+
+.badge-pendente {
+    margin-left: auto; /* Joga o badge para o final da linha */
+    font-size: 11px;
+    color: #d9534f;
+    font-weight: bold;
+    text-transform: uppercase;
+    background: #fff;
+    padding: 2px 6px;
+    border: 1px solid #d9534f;
+    border-radius: 10px;
+}
+
+/* Ajuste no hover para não aplicar efeito nos itens pendentes */
+.listdir-bi li:has(.item-pendente):hover {
+    transform: none;
+    background: transparent;
+}
+
+/* Ajustes para Responsividade */
+@media (max-width: 768px) {
+    .container-bi h1 {
+        font-size: 18px;
+    }
+    
+    .listdir-bi a {
+        font-size: 13px;
+    }
+}
