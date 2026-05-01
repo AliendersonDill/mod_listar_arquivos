@@ -9,6 +9,6 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\Helper\ModuleHelper;
 
-// O Joomla busca o Dispatcher registrado no Provider e executa o método dispatch()[cite: 6, 9]
+// O Joomla busca o Dispatcher registrado no Provider e executa o método dispatch()
 $dispatcher = ModuleHelper::getDispatcher($module, $app);
 $dispatcher->dispatch();

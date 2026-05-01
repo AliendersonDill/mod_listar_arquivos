@@ -15,7 +15,7 @@
     <namespace path="src">Joomla\Module\Listarquivos\Site</namespace>
 
     <files>
-        <!-- Ponto de entrada do módulo[cite: 6] -->
+        <!-- Ponto de entrada do módulo -->
         <filename module="mod_listarquivos">mod_listarquivos.php</filename>
         
         <!-- Pastas do Sistema -->

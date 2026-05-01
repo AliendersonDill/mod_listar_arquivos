@@ -8,7 +8,7 @@
 
 declare(strict_types=1);
 
-namespace Joomla\Module\Listarquivos\Site\Helper;[cite: 7, 10]
+namespace Joomla\Module\Listarquivos\Site\Helper;
 
 defined('_JEXEC') or die;
 
@@ -17,7 +17,7 @@ use Joomla\CMS\Filesystem\Folder;
 /**
  * Classe Helper para o módulo Listar Arquivos.
  * 
- * Segue o padrão de métodos estáticos conforme o tutorial oficial do Joomla 5.[cite: 10]
+ * Segue o padrão de métodos estáticos conforme o tutorial oficial do Joomla 5.
  */
 class ListarHelper
 {
@@ -28,7 +28,7 @@ class ListarHelper
     private static array $blockedExtensions = [
         'php', 'phtml', 'phar', 'js', 'sh', 'exe', 'env', 'htaccess', 
         'sql', 'ini', 'log', 'json', 'xml'
-    ];[cite: 5]
+    ];
 
     /**
      * Obtém pastas e arquivos de forma segura.
