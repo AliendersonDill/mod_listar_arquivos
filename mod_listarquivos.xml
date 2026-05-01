@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>Módulo Listar Arquivos</name>
+    <version>1.3.0</version>
+    <author>ST DILL</author>
+    <creationDate>Abril 2026</creationDate>
+    <copyright>(C) 2026 ST DILL. Todos os direitos reservados.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <description>Módulo de listagem baseado na arquitetura Dispatcher do Joomla 5.4.</description>
+
+    <!-- 
+        REGISTRO DE NAMESPACE (PSR-4 NATIVO) 
+        Mapeia a pasta /src para o autoloader do Joomla.
+    -->
+    <namespace path="src">Joomla\Module\Listarquivos\Site</namespace>
+
+    <files>
+        <!-- Ponto de entrada do módulo[cite: 6] -->
+        <filename module="mod_listarquivos">mod_listarquivos.php</filename>
+        
+        <!-- Pastas do Sistema -->
+        <folder module="mod_listarquivos">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>assets</folder>
+        
+        <!-- Manifesto de Ativos Web -->
+        <filename>joomla.asset.json</filename>
+    </files>
+
+    <!-- 
+        REGISTRO DE SERVIÇOS 
+        Informa ao Container de DI onde encontrar o Provider.
+    -->
+    <services>
+        <service provider="Joomla\Module\Listarquivos\Site\Service\Provider" />
+    </services>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <!-- Parâmetro de Diretório Base -->
+                <field name="base_path" 
+                       type="folderlist" 
+                       directory="images" 
+                       default="arquivos" 
+                       label="Diretório Base" 
+                       description="Selecione a pasta dentro do diretório /images." 
+                />
+
+                <!-- Limite de Paginação -->
+                <field name="limit" 
+                       type="number" 
+                       default="20" 
+                       label="Itens por página" 
+                />
+
+                <!-- Seleção de Layout (Joomla nativo) -->
+                <field name="layout" 
+                       type="modulelayout" 
+                       label="Layout" 
+                />
+            </fieldset>
+        </fields>
+    </config>
+</extension>
